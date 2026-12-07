@@ -46,7 +46,7 @@ export const Hero = () => {
           {/* CTA Resume Button */}
           <div className="pt-3">
             <a
-              href="https://drive.google.com/file/d/1N7PuxNUUjdC2E_vSnVGF9kcQ3lg3FVrK/view?usp=drive_link"
+              href="https://drive.google.com/file/d/1PZbrsaALklTW8N0Gdjzsi4Sl_zTx7ewy/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center space-x-2 bg-palette-yellow hover:bg-palette-yellow-light text-palette-navy font-bold text-sm sm:text-base px-6 py-2.5 sm:px-7 sm:py-3 rounded-lg border border-palette-navy shadow-retro hover:shadow-retro-hover active:translate-x-0.5 active:translate-y-0.5 transition-all"
