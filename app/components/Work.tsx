@@ -5,7 +5,7 @@ import Image from "next/image";
 
 interface Project {
   title: string;
-  category: string;
+  category?: string;
   date: string;
   description: string;
   image: string;
@@ -16,26 +16,34 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: "Testimonialss",
-    category: "Full Stack • SaaS",
-    date: "Live Production",
+    title: "SpendSync - Mobile App",
+    date: "Live",
+    description:
+    "A personal expense-tracking application designed to simplify financial management by automatically tracking and categorizing transactions from bank SMS and notifications with interactive monthly summaries.",
+    image: "/testimonialss.png",
+    liveLink: "https://play.google.com/store/apps/details?id=com.danishsalmani.spendsync&pli=1&hl=en",
+    tags: ["React Native", "Expo", "TypeScript", "SQLite", "Node.js", "Docker"],
+    ctaLabel: "Google Play Store",
+  },
+  {
+    title: "Documind - AI RAG",
+    date: "Live",
+    description:
+      "An AI-powered RAG application that lets users upload PDF documents, retrieve relevant context via semantic vector search, and get accurate answers through a modern chat interface.",
+    image: "/testimonialss.png",
+    liveLink: "https://documind-rag-ai.vercel.app/",
+    tags: ["React", "FastAPI", "Gemini 2.5 Flash", "Gemini Embeddings", "Qdrant"],
+    ctaLabel: "Live Link",
+  },
+  {
+    title: "Testimonialss - Full Stack Web App",
+    date: "Live ",
     description:
       "A responsive testimonial wall built with React and Prisma, allowing businesses to showcase customer feedback dynamically. Features customizable embedded widgets and review management.",
     image: "/testimonialss.png",
     liveLink: "https://testimonialss.vercel.app/",
     tags: ["React", "TypeScript", "Express", "PostgreSQL", "Prisma", "Tailwind CSS"],
-    ctaLabel: "View Live Demo",
-  },
-  {
-    title: "SpendSync",
-    category: "Mobile App • Fintech",
-    date: "Google Play Testing",
-    description:
-      "A personal expense-tracking application designed to simplify financial management by automatically tracking and categorizing transactions from bank SMS and notifications with interactive monthly summaries.",
-    image: "/testimonialss.png",
-    liveLink: "https://play.google.com/apps/testing/com.danishsalmani.spendsync",
-    tags: ["React Native", "Expo", "TypeScript", "SQLite", "Node.js", "Docker"],
-    ctaLabel: "Google Play Store",
+    ctaLabel: "Live Link",
   },
   // {
   //   title: "HyperDev",
@@ -112,9 +120,12 @@ export const Work = () => {
       {/* 2-Column Grid (matching the mock's 2 cards side-by-side) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
         {projects.map((project, idx) => (
-          <div
+          <a
             key={idx}
-            className="group flex flex-col bg-palette-cream-card rounded-2xl border border-palette-cream-border hover:border-palette-navy transition-all duration-300 overflow-hidden shadow-sm hover:shadow-retro-lg"
+            href={project.liveLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group cursor-pointer flex flex-col bg-palette-cream-card rounded-2xl border border-palette-cream-border hover:border-palette-navy transition-all duration-300 overflow-hidden shadow-sm hover:shadow-retro-lg"
           >
             {/* Card Image Thumbnail */}
             {/* <a
@@ -143,13 +154,7 @@ export const Work = () => {
                   {project.date}
                 </div>
                 <h3 className="text-xl font-bold text-palette-navy group-hover:underline decoration-palette-yellow decoration-2 underline-offset-2">
-                  <a
-                    href={project.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {project.title}
-                  </a>
+                  {project.title}
                 </h3>
 
                 <p className="mt-2.5 text-palette-olive/90 text-sm leading-relaxed line-clamp-3">
@@ -170,16 +175,13 @@ export const Work = () => {
                   ))}
                 </div>
 
-                {/* External Action Button */}
-                <a
-                  href={project.liveLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-1.5 text-xs font-bold text-palette-navy hover:text-palette-olive group/link transition-colors"
+                {/* External Action Label */}
+                <span
+                  className="inline-flex items-center space-x-1.5 text-xs font-bold text-palette-navy group-hover:text-palette-olive transition-colors"
                 >
                   <span>{project.ctaLabel || "View Project"}</span>
                   <svg
-                    className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                    className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -191,10 +193,10 @@ export const Work = () => {
                       d="M7 17L17 7M17 7H9M17 7V15"
                     />
                   </svg>
-                </a>
+                </span>
               </div>
             </div>
-          </div>
+          </a>
         ))}
       </div>
     </section>
